@@ -1,0 +1,54 @@
+import os
+import xml.etree.ElementTree as ET
+
+# Paths
+annotations_path = "annotations"
+output_name = "labels"
+
+# Create lables output folder
+os.makedirs(output_name, exist_ok=True)
+
+# Only 1 class: license plate
+class_dict = {"licence": 0}
+
+# Loop - annotation files
+for ann in os.listdir(annotations_path):
+    if not ann.endswith(".xml") and not ann.endswith(".html"):
+        continue
+
+    tree = ET.parse(os.path.join(annotations_path, ann))
+    root = tree.getroot()
+
+    # Image size
+    size = root.find("size")
+    img_w = int(size.find("width").text)
+    img_h = int(size.find("height").text)
+
+    # Output YOLO file
+    label_filename = os.path.splitext(ann)[0] + ".txt"
+    label_path = os.path.join(output_name, label_filename)
+
+    with open(label_path, "w") as file:
+        for object in root.findall("object"):
+            cls = object.find("name").text
+            if cls not in class_dict:
+                continue
+
+            cls_id = class_dict[cls]
+
+            # Bounding box
+            xml_box = object.find("bndbox")
+            xmin = int(xml_box.find("xmin").text)
+            ymin = int(xml_box.find("ymin").text)
+            xmax = int(xml_box.find("xmax").text)
+            ymax = int(xml_box.find("ymax").text)
+
+            # Convert to YOLO format (normalized)
+            x_center = (xmin + xmax) / 2.0 / img_w
+            y_center = (ymin + ymax) / 2.0 / img_h
+            width = (xmax - xmin) / img_w
+            height = (ymax - ymin) / img_h
+
+            file.write(f"{cls_id} {x_center: .6f} {y_center: .6f} {width: .6f} {height: .6f}\n")
+
+print("CONVERSION FINISHED")

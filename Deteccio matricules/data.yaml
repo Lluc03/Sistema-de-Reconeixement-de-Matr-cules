@@ -1,0 +1,5 @@
+train: ../data/Fotos Matricules XN/images/train
+val: ../data/Fotos Matricules XN/images/val
+
+nc: 1 # número de classes
+names: ["licence"] # nom de la classe
