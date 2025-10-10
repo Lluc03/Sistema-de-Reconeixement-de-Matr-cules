@@ -36,6 +36,7 @@ El sistema es divideix en tres etapes principals:
 
 Exemple del output d'una matrícula on ha llegit tots els caràcters correctament:
 <img width="531" height="281" alt="image" src="https://github.com/user-attachments/assets/f5d8bb93-5c14-4c4e-9d08-bc501eafec96" />
+A dalt, en format string, es pot veure la predicció del model.
 
 ## Tecnologies Utilitzades
 
