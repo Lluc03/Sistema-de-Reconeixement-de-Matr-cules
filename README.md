@@ -34,9 +34,8 @@ El sistema es divideix en tres etapes principals:
 - **CER (Character Error Rate)**: 4% (8 errors en 189 caràcters)
 - **Precisió Global**: 95,77% dels caràcters llegits
 
-Exemple del output d'una matrícula on ha llegit tots els caràcters correctament:
+Exemple del output d'una matrícula on ha llegit tots els caràcters correctament (A dalt, en format string, es pot veure la predicció del model):
 <img width="531" height="281" alt="image" src="https://github.com/user-attachments/assets/f5d8bb93-5c14-4c4e-9d08-bc501eafec96" />
-A dalt, en format string, es pot veure la predicció del model.
 
 ## Tecnologies Utilitzades
 
