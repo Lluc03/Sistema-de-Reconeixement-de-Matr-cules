@@ -13,13 +13,13 @@ El sistema es divideix en tres etapes principals:
 - **Tecnologia**: YOLOv8n
 - **Entrenament**: 433 imatges etiquetades
 - **Divisió**: 80% entrenament, 20% validació
-- **Precisió**: 30/30 deteccions correctes en dades reals
+- **Precisió**: 43/43 deteccions correctes en dades reals
 
 ### 2. Segmentació de Caràcters
 - **Preprocessament**: Conversió a espai HSV i filtre de color blau per separar la part europea dels caràcters.
 - **Binarització**: Mètode d'Otsu per separació caràcter-fons
 - **Segmentació**: Detecció de contorns i filtre per relació d'aspecte
-- **Efectivitat**: 27/30 segmentacions correctes
+- **Efectivitat**: 40/43 segmentacions correctes
 
 ### 3. Reconeixement Òptic de Caràcters (OCR)
 - **Model**: CNN ResNet34 amb transfer learning
@@ -30,9 +30,9 @@ El sistema es divideix en tres etapes principals:
 ## Resultats Obtinguts
 
 ### Mètriques Principals
-- **WER (Word Error Rate)**: 11% (3 errors en 27 matrícules)
-- **CER (Character Error Rate)**: 4% (8 errors en 189 caràcters)
-- **Precisió Global**: 95,77% dels caràcters llegits
+- **WER (Word Error Rate)**: 10% (4 errors en 40 matrícules)
+- **CER (Character Error Rate)**: 3,57% (10 errors en 280 caràcters)
+- **Precisió Global**: 96,43% dels caràcters llegits
 
 Exemple del output d'una matrícula on ha llegit tots els caràcters correctament (A dalt, en format string, es pot veure la predicció del model):
 <img width="531" height="281" alt="image" src="https://github.com/user-attachments/assets/f5d8bb93-5c14-4c4e-9d08-bc501eafec96" />
